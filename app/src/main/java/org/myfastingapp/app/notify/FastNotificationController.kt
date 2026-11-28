@@ -41,7 +41,7 @@ class FastNotificationController(private val context: Context) {
                 .addAction(R.drawable.ic_myfastingapp, "Start fast", actionIntent(ReminderReceiver.ACTION_NOTIFICATION_START, REQUEST_START))
         } else {
             val progress = TimerMath.progress(session.startEpochMillis, session.targetSeconds, nowEpochMillis)
-            val phase = FastingPhases.forElapsed(progress.elapsedMillis)
+            val phase = FastingPhases.forElapsed(progress.elapsedMillis, progress.targetMillis)
             val remainingText = if (progress.targetReached) {
                 "Extended by ${TimerMath.formatDuration(progress.elapsedMillis - progress.targetMillis)}"
             } else {
@@ -68,7 +68,7 @@ class FastNotificationController(private val context: Context) {
     fun showMilestone(session: FastSession, percent: Int, nowEpochMillis: Long = System.currentTimeMillis()) {
         if (!canPostNotifications()) return
         val progress = TimerMath.progress(session.startEpochMillis, session.targetSeconds, nowEpochMillis)
-        val phase = FastingPhases.forElapsed(progress.elapsedMillis)
+        val phase = FastingPhases.forElapsed(progress.elapsedMillis, progress.targetMillis)
         val notification = NotificationCompat.Builder(context, MyFastingAppApplication.FASTING_ALERTS_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_myfastingapp)
             .setContentTitle("$percent% fast progress")

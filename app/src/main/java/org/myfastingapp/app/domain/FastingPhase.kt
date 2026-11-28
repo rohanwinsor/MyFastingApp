@@ -8,7 +8,7 @@ data class FastingPhase(
 )
 
 object FastingPhases {
-    fun forElapsed(elapsedMillis: Long): FastingPhase {
+    fun forElapsed(elapsedMillis: Long, targetMillis: Long): FastingPhase {
         val elapsedHours = elapsedMillis / 3_600_000.0
         return when {
             elapsedHours < 4.0 -> FastingPhase(
@@ -38,7 +38,7 @@ object FastingPhases {
             else -> FastingPhase(
                 title = "Extended fast",
                 windowLabel = "24h+",
-                body = "Past your target.",
+                body = if (elapsedMillis >= targetMillis) "Past your target." else "Over a day in.",
                 colorArgb = 0xFFC44536.toInt(),
             )
         }

@@ -96,7 +96,7 @@ class MyFastingAppWidgetProvider : AppWidgetProvider() {
 
         val now = System.currentTimeMillis()
         val progress = TimerMath.progress(active.startEpochMillis, active.targetSeconds, now)
-        val phase = FastingPhases.forElapsed(progress.elapsedMillis)
+        val phase = FastingPhases.forElapsed(progress.elapsedMillis, progress.targetMillis)
 
         views.setViewVisibility(R.id.widget_idle_panel, View.GONE)
         views.setViewVisibility(R.id.widget_active_panel, View.VISIBLE)

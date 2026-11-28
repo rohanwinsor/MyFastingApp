@@ -319,7 +319,7 @@ private fun TimerHero(
     val targetSeconds = session?.displayTargetSeconds() ?: selectedPlan.fastingMinutes * 60L
     val start = session?.startEpochMillis ?: now
     val progress = TimerMath.progress(start, targetSeconds, now)
-    val phase = session?.let { FastingPhases.forElapsed(elapsedMillis) }
+    val phase = session?.let { FastingPhases.forElapsed(elapsedMillis, progress.targetMillis) }
     val phaseColor = phase?.let { Color(it.colorArgb) } ?: Brand
 
     Column(
