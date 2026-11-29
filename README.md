@@ -4,7 +4,9 @@ MyFastingApp is a fully offline, GPLv3 Android fasting tracker. It has no accoun
 
 [<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/org.myfastingapp.app/)
 
-Signed APKs are also attached to each [GitHub release](https://github.com/rohanwinsor/MyFastingApp/releases). F-Droid verifies its own build against them and serves the same signed APK.
+From 1.0.2, F-Droid builds MyFastingApp from source and signs it with F-Droid's own key.
+
+> **Upgrading from 1.0.1:** the key that signed 1.0.0 and 1.0.1 was lost, so 1.0.2 and later cannot install over 1.0.1. 1.0.1 keeps working, so updating is optional. To update without losing data: open **Settings → Export** in the app, uninstall MyFastingApp, install the new version, then use **Settings → Import**.
 
 ## Screenshots
 
@@ -39,10 +41,10 @@ Install JDK 17 or newer (JDK 21 also works) and Android SDK Platform 36 with Bui
 Current release outputs:
 
 - Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
-- Signed release APK: `app/build/outputs/apk/release/app-release.apk`
-- Signed release bundle: `app/build/outputs/bundle/release/app-release.aab`
+- Release APK: `app/build/outputs/apk/release/app-release-unsigned.apk`
+- Release bundle: `app/build/outputs/bundle/release/app-release.aab`
 
-The release build enables code minification and resource shrinking. Release signing is configured through local ignored files: `keystore.properties` and `release/signing/myfastingapp-upload.jks`. Without them the release build still succeeds but produces `app-release-unsigned.apk`. Published releases must be signed with the existing MyFastingApp key; see `docs/RELEASE_CHECKLIST.md`.
+The release build enables code minification and resource shrinking. It is unsigned by default; F-Droid signs the published APK. For a local signed build you can still provide an ignored `keystore.properties` (with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`), but such an APK will not update an F-Droid install.
 
 ## Store Listing
 
@@ -58,7 +60,7 @@ The only declared app permissions are local notification support and reboot hand
 
 - `docs/APP_REFERENCE.md` explains architecture, data model, backup format, notifications, widget behavior, and release invariants.
 - `docs/TEST_REPORT.md` records the current release-hardening test pass and screenshot walkthrough.
-- `docs/RELEASE_CHECKLIST.md` documents the F-Droid and reproducible-build release flow.
+- `docs/RELEASE_CHECKLIST.md` documents the F-Droid release flow.
 
 ## License
 
