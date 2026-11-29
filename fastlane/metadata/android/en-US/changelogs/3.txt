@@ -1,4 +1,8 @@
-1.0.2 fix and store images.
+1.0.2 - new signing key, please read.
+
+The old signing key was lost, so this version cannot install over 1.0.1. 1.0.1 keeps working and this update is optional.
+
+To update without losing data: in the app open Settings > Export, uninstall MyFastingApp, install 1.0.2, then Settings > Import.
 
 - Extended fasts only say "Past your target" once your own target is reached.
 - Adds app icon and screenshots to the F-Droid listing.
