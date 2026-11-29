@@ -2,11 +2,25 @@
 
 MyFastingApp is a fully offline, GPLv3 Android fasting tracker. It has no accounts, no ads, no analytics, no cloud sync, no proprietary SDKs, and no network permission.
 
+[<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/org.myfastingapp.app/)
+
+Signed APKs are also attached to each [GitHub release](https://github.com/rohanwinsor/MyFastingApp/releases). F-Droid verifies its own build against them and serves the same signed APK.
+
+## Screenshots
+
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Timer" width="180">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Trends" width="180">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="History" width="180">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="Fasts" width="180">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="Settings" width="180">
+</p>
+
 ## Features
 
 - Active fasting timer with built-in plans: 13:11, 16:8, 18:6, 20:4, OMAD, 24h, and custom duration.
 - One active fast at a time, editable start/end times, editable history, streaks, totals, average duration, and longest fast.
-- Evidence-based fasting phase labels shown on the main timer, with short text and phase-specific colors.
+- Evidence-based fasting phase labels shown on the main timer, with short text and phase-specific colors. Past 24 hours the label only says you are past your target once your own target is reached.
 - Local weight logging, target weight, kg/lb setting, trend graph, and simple on-device projection.
 - Week, month, and year trend views for fasting and weight.
 - Home-screen widget with idle and active states, progress ring, and start/end/open controls.
@@ -15,7 +29,7 @@ MyFastingApp is a fully offline, GPLv3 Android fasting tracker. It has no accoun
 
 ## Build
 
-Install JDK 17 and Android SDK Platform 36. Android Studio can provide both. From the repository root:
+Install JDK 17 or newer (JDK 21 also works) and Android SDK Platform 36 with Build-Tools 36.0.0. Android Studio can provide both. If you use the command-line SDK instead, point Gradle at it with `sdk.dir` in an ignored `local.properties` file. From the repository root:
 
 ```powershell
 .\gradlew.bat check assembleDebug assembleRelease bundleRelease
@@ -28,7 +42,11 @@ Current release outputs:
 - Signed release APK: `app/build/outputs/apk/release/app-release.apk`
 - Signed release bundle: `app/build/outputs/bundle/release/app-release.aab`
 
-The release build enables code minification and resource shrinking. Release signing is configured through local ignored files: `keystore.properties` and `release/signing/myfastingapp-upload.jks`.
+The release build enables code minification and resource shrinking. Release signing is configured through local ignored files: `keystore.properties` and `release/signing/myfastingapp-upload.jks`. Without them the release build still succeeds but produces `app-release-unsigned.apk`. Published releases must be signed with the existing MyFastingApp key; see `docs/RELEASE_CHECKLIST.md`.
+
+## Store Listing
+
+The F-Droid listing text, changelogs, icon, and screenshots live in `fastlane/metadata/android/en-US/`. F-Droid reads them from the latest tagged release, so changes there appear after the next release.
 
 ## Offline And Privacy Guarantees
 

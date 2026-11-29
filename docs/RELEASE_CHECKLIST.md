@@ -77,6 +77,13 @@ upstream binary only when verification succeeds.
 
 ## Release Notes
 
+Version 1.0.2:
+
+- Extended fasts say "Past your target" only once the fast's own target is
+  reached; before that they say "Over a day in." (#2)
+- Adds the F-Droid listing icon and phone screenshots under
+  `fastlane/metadata/android/en-US/images/` (#1).
+
 Version 1.0.1:
 
 - Stops the visible timer when the app is backgrounded.

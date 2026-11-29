@@ -1,0 +1,4 @@
+1.0.2 fix and store images.
+
+- Extended fasts only say "Past your target" once your own target is reached.
+- Adds app icon and screenshots to the F-Droid listing.
