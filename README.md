@@ -15,7 +15,6 @@ From 1.0.2, F-Droid builds MyFastingApp from source and signs it with F-Droid's 
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Trends" width="180">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="History" width="180">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="Fasts" width="180">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="Settings" width="180">
 </p>
 
 ## Features
